@@ -1,0 +1,140 @@
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blush: #F5EDE3;
+  --rose-gold: #C4956A;
+  --dark-brown: #2C1810;
+  --card-bg: #FDF6EE;
+  --light-blush: #E8D5C0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--blush);
+  color: var(--dark-brown);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Linen texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(196, 149, 106, 0.04) 2px,
+      rgba(196, 149, 106, 0.04) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(196, 149, 106, 0.04) 2px,
+      rgba(196, 149, 106, 0.04) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--blush);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rose-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a87850;
+}
+
+/* Scrollbar for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose-gold) var(--blush);
+}
+
+/* Typography */
+.font-cormorant {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Images */
+img {
+  object-fit: cover;
+  display: block;
+}
+
+/* Section base */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rose gold input focus */
+.input-rose-gold {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(196, 149, 106, 0.4);
+  padding: 10px 0;
+  width: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--dark-brown);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.input-rose-gold::placeholder {
+  color: rgba(44, 24, 16, 0.4);
+}
+.input-rose-gold:focus {
+  border-bottom-color: var(--rose-gold);
+}
+
+/* Nav link hover underline */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose-gold);
+  transition: width 0.35s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Perspective for door animation */
+.perspective-container {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
